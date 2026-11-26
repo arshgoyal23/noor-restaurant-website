@@ -1,0 +1,8 @@
+{
+  "name": "NOOR — Contemporary Indian Dining",
+  "description": "A modern expression of Indian cuisine. A fictional contemporary Indian dining restaurant based in Chandigarh, India (portfolio showcase).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
