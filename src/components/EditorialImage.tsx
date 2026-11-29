@@ -8,6 +8,7 @@ interface EditorialImageProps {
   imgClassName?: string;
   priority?: boolean;
   caption?: string;
+  darkSurface?: boolean;
 }
 
 export function EditorialImage({
@@ -17,11 +18,16 @@ export function EditorialImage({
   imgClassName = '',
   priority = false,
   caption,
+  darkSurface = false,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 
   return (
-    <figure className={`relative overflow-hidden bg-[#EBE4D8] ${className}`}>
+    <figure
+      className={`relative overflow-hidden ${
+        darkSurface ? 'bg-[#293D30]' : 'bg-[#EAE0DA]'
+      } ${className}`}
+    >
       {!hasError ? (
         <img
           src={src}
@@ -36,10 +42,14 @@ export function EditorialImage({
         <div
           role="img"
           aria-label={alt}
-          className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EFE9DF] via-[#E5DDD0] to-[#D8CEBE] p-8 text-center"
+          className={`flex h-full w-full flex-col items-center justify-center p-8 text-center ${
+            darkSurface
+              ? 'bg-[#293D30] text-[#F8F3EC]'
+              : 'bg-[#EAE0DA] text-[#332E2B]'
+          }`}
         >
-          <Utensils className="mb-3 h-6 w-6 text-[#B0673E]" aria-hidden="true" />
-          <p className="font-editorial text-lg text-[#191715]">{caption || alt}</p>
+          <Utensils className="mb-3 h-5 w-5 text-[#C17A60]" aria-hidden="true" />
+          <p className="font-editorial text-lg">{caption || alt}</p>
         </div>
       )}
     </figure>

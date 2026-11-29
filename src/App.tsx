@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { BrandStory } from './components/BrandStory';
 import { ContactLocation } from './components/ContactLocation';
+import { EditorialMarquee } from './components/EditorialMarquee';
 import { Experiences } from './components/Experiences';
+import { FoodScrollRow } from './components/FoodScrollRow';
 import { Footer } from './components/Footer';
 import { Gallery } from './components/Gallery';
-import { GuestNotes } from './components/GuestNotes';
 import { Hero } from './components/Hero';
 import { InteractiveMenu } from './components/InteractiveMenu';
 import { Navbar } from './components/Navbar';
@@ -63,35 +65,38 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#191715]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#191715] focus:px-4 focus:py-2 focus:text-xs focus:text-[#FAF7F2]"
-      >
-        Skip to main content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F8F3EC] text-[#332E2B]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#344B3C] focus:px-4 focus:py-2 focus:text-xs focus:text-[#F8F3EC]"
+        >
+          Skip to main content
+        </a>
 
-      <Navbar activeSection={activeSection} />
+        <Navbar activeSection={activeSection} />
 
-      <main id="main-content">
-        <Hero />
-        <BrandStory />
-        <SignatureDishes onSelectCategory={setSelectedCategory} />
-        <InteractiveMenu
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
-        <Experiences onInquireExperience={handleInquireExperience} />
-        <Gallery />
-        <GuestNotes />
-        <Reservations
-          prefillGuests={reservationPrefill.guests}
-          prefillNote={reservationPrefill.note}
-        />
-        <ContactLocation />
-      </main>
+        <main id="main-content">
+          <Hero />
+          <EditorialMarquee />
+          <BrandStory />
+          <FoodScrollRow />
+          <SignatureDishes onSelectCategory={setSelectedCategory} />
+          <InteractiveMenu
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
+          <Experiences onInquireExperience={handleInquireExperience} />
+          <Gallery />
+          <Reservations
+            prefillGuests={reservationPrefill.guests}
+            prefillNote={reservationPrefill.note}
+          />
+          <ContactLocation />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

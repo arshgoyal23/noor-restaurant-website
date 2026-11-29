@@ -1,83 +1,161 @@
-import { ArrowDownRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/restaurantData';
 import { EditorialImage } from './EditorialImage';
 
+function RooftopCircularSeal() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative flex h-24 w-24 items-center justify-center rounded-full border border-[#344B3C]/25 bg-[#F8F3EC]/95 shadow-sm backdrop-blur-xs sm:h-28 sm:w-28"
+    >
+      <motion.svg
+        viewBox="0 0 120 120"
+        className="h-full w-full"
+        animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+        transition={
+          shouldReduceMotion
+            ? undefined
+            : { duration: 48, repeat: Infinity, ease: 'linear' }
+        }
+      >
+        <defs>
+          <path
+            id="noor-seal-circle"
+            d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+          />
+        </defs>
+        <text
+          fill="#344B3C"
+          fontSize="8.3"
+          fontWeight="500"
+          letterSpacing="2.4"
+          fontFamily="DM Sans, sans-serif"
+        >
+          <textPath href="#noor-seal-circle" startOffset="0%">
+            NOOR ROOFTOP • CHANDIGARH • GOLDEN HOUR •
+          </textPath>
+        </text>
+      </motion.svg>
+
+      {/* Center Minimal Botanical Star / Sun */}
+      <span className="absolute flex h-9 w-9 items-center justify-center rounded-full bg-[#D5AAA5]/45 text-[#344B3C]">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
 export function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="home"
-      className="relative flex min-h-[92vh] w-full flex-col justify-end overflow-hidden bg-[#191715] text-[#FAF7F2] lg:min-h-screen"
+      className="bg-[#F8F3EC] pb-16 pt-22 text-[#332E2B] lg:pb-24 lg:pt-28"
     >
-      {/* Full-bleed architectural room photography */}
-      <div className="absolute inset-0">
-        <EditorialImage
-          src={IMAGES.hero}
-          alt="NOOR dining room in Chandigarh featuring arched windows, warm copper pendant lamps, and charred teak tables"
-          priority
-          className="h-full w-full"
-          imgClassName="object-cover object-center"
-        />
-        {/* Measured scrim balancing warm atmospheric depth with WCAG AA contrast */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#141210]/92 via-[#141210]/48 to-[#141210]/30"
-        />
-      </div>
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+        {/* Quiet Top Coordinate Line */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#344B3C]/16 pb-4 text-[11px] font-medium tracking-[0.16em] uppercase text-[#665E59]">
+          <span>Sector 8-C, Chandigarh</span>
+          <span className="hidden text-[#344B3C] sm:inline">
+            Rooftop Café &amp; Contemporary Indian Kitchen
+          </span>
+          <span className="tabular-nums text-[#344B3C]">Tue – Sun · 11:30 – 23:30</span>
+        </div>
 
-      {/* Asymmetrical Editorial Baseline Composition */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-12 pt-32 lg:px-10 lg:pb-16">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Primary Typographic Column (8 cols) */}
-          <div className="lg:col-span-8">
-            <p className="mb-4 text-[13px] font-medium tracking-[0.14em] text-[#F2ECE1]/80">
-              Chandigarh · Contemporary Indian Dining
-            </p>
+        {/* Asymmetrical Editorial Rooftop Opening */}
+        <div className="mt-10 grid grid-cols-1 items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          {/* Left Side: Oversized Editorial Typography + Warm Lead + Refined CTAs (6 cols) */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between lg:col-span-6 lg:pr-6"
+          >
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-7 bg-[#D5AAA5]" aria-hidden="true" />
+                <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#344B3C]">
+                  Open-Air Terrace &amp; Dining Room
+                </p>
+              </div>
 
-            <h1 className="font-editorial text-balance text-[clamp(2.65rem,5.4vw,4.85rem)] font-normal leading-[1.04] tracking-[-0.015em] text-[#FAF7F2]">
-              A new perspective on Indian dining.
-            </h1>
+              <h1 className="mt-6 font-editorial text-balance text-[clamp(3.1rem,6.3vw,5.85rem)] font-normal leading-[0.94] tracking-[-0.03em] text-[#332E2B]">
+                Come for the view.
+                <span className="mt-2 block italic text-[#344B3C]">
+                  Stay for the feeling.
+                </span>
+              </h1>
 
-            <p className="mt-5 max-w-lg font-editorial text-xl italic leading-relaxed text-[#F2ECE1]/90 sm:text-2xl">
-              Rooted in tradition. Inspired by the extraordinary.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#reservations"
-                className="inline-flex min-h-[46px] items-center justify-center bg-[#FAF7F2] px-7 py-3 text-[13px] font-medium tracking-[0.06em] text-[#191715] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#B0673E] hover:text-[#FAF7F2]"
-              >
-                Reserve a Table
-              </a>
-              <a
-                href="#menu"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#FAF7F2]/45 px-7 py-3 text-[13px] font-medium tracking-[0.06em] text-[#FAF7F2] whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-[#FAF7F2] hover:bg-[#FAF7F2]/10"
-              >
-                <span>Explore Menu</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <p className="mt-8 max-w-[40ch] text-[15px] leading-[1.82] text-[#665E59]">
+                Sunlit pour-overs and crisp small plates beneath olive trees by afternoon; warm
+                rattan lamps, botanical spritzes, and open-fire Indian cooking once sunset settles
+                over Chandigarh.
+              </p>
             </div>
-          </div>
 
-          {/* Right Architectural Service Plaque (4 cols) */}
-          <div className="border-t border-[#FAF7F2]/20 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p className="text-xs tracking-[0.12em] text-[#E6A37D]">
-              A modern expression of Indian cuisine
+            <div className="mt-10 border-t border-[#344B3C]/16 pt-7">
+              <div className="flex flex-wrap items-center gap-7">
+                <a
+                  href="#reservations"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-3 bg-[#344B3C] px-7 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#F8F3EC] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#496653]"
+                >
+                  <span>Reserve a Table</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href="#menu"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.1em] uppercase text-[#332E2B] underline decoration-[#D5AAA5] decoration-2 underline-offset-[6px] whitespace-nowrap shrink-0 transition-colors hover:text-[#344B3C] hover:decoration-[#344B3C]"
+                >
+                  Explore Menu
+                </a>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tracking-[0.08em] uppercase text-[#665E59]">
+                <span>11:30 Café &amp; Pour-Overs</span>
+                <span aria-hidden="true" className="text-[#D5AAA5]">·</span>
+                <span>18:00 Sunset Drinks &amp; Dinner</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Side: Atmospheric Rooftop Photograph + Decorative Circular Seal (6 cols) */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.015 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="relative lg:col-span-6"
+          >
+            <div className="relative">
+              <div className="border border-[#A8B5A0]/40 p-2 sm:p-3">
+                <EditorialImage
+                  src={IMAGES.heroRooftop}
+                  alt="NOOR open-air rooftop terrace at golden sunset with olive trees, rattan pendant lamps, warm plaster walls, and guests dining"
+                  priority
+                  className="aspect-[4/3] w-full lg:aspect-[5/4]"
+                />
+              </div>
+
+              {/* Custom Decorative Circular NOOR Seal */}
+              <div className="absolute -bottom-6 left-4 z-10 sm:-bottom-7 sm:-left-7">
+                <RooftopCircularSeal />
+              </div>
+            </div>
+
+            <p className="mt-5 text-right text-[11px] tracking-[0.1em] uppercase text-[#665E59]">
+              Golden Hour · Madhya Marg Rooftop
             </p>
-            <dl className="mt-4 space-y-2.5 text-xs tracking-[0.04em] text-[#F2ECE1]/80">
-              <div className="flex justify-between gap-4">
-                <dt className="text-[#F2ECE1]/60">Location</dt>
-                <dd className="text-right">Sector 8-C, Chandigarh (Demo)</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-[#F2ECE1]/60">Lunch</dt>
-                <dd className="tabular-nums text-right">Tue – Sun · 12:30 – 15:30</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-[#F2ECE1]/60">Dinner</dt>
-                <dd className="tabular-nums text-right">Tue – Sun · 18:30 – 23:30</dd>
-              </div>
-            </dl>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

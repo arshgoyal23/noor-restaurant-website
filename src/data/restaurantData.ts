@@ -45,7 +45,7 @@ export interface DiningExperience {
   prefillNote: string;
 }
 
-export type GalleryCategory = 'All' | 'Interiors' | 'Culinary' | 'Table & Craft';
+export type GalleryCategory = 'All' | 'Rooftop' | 'Culinary' | 'Table & Craft';
 
 export interface GalleryItem {
   id: string;
@@ -57,26 +57,86 @@ export interface GalleryItem {
   aspectClass: string;
 }
 
-export interface GuestNote {
-  id: string;
-  quote: string;
-  context: string;
-  seating: string;
-}
-
 export const IMAGES = {
-  hero: '/src/assets/images/hero_noor_dining_1795713582186.jpg',
+  heroRooftop: '/src/assets/images/hero_rooftop_terrace_1795970901133.jpg',
+  rooftopEvening: '/src/assets/images/rooftop_evening_social_1795970901482.jpg',
+  rooftopDaylight: '/src/assets/images/rooftop_daylight_cafe_1795970902391.jpg',
+  foodChaat: '/src/assets/images/food_row_tandoor_chaat_1795970901742.jpg',
+  foodKulcha: '/src/assets/images/food_row_kulcha_burrata_1795970903713.jpg',
+  foodKebab: '/src/assets/images/food_row_kebab_platter_1795970902921.jpg',
+  heroDining: '/src/assets/images/hero_noor_dining_1795713582186.jpg',
+  storyRooftop: '/src/assets/images/story_rooftop_warmth_1795971348655.jpg',
   storyFire: '/src/assets/images/story_kitchen_fire_1795713582449.jpg',
   paneerKhurchan: '/src/assets/images/dish_paneer_khurchan_1795713582751.jpg',
   dalNoor: '/src/assets/images/dish_dal_noor_1795713584315.jpg',
   saffronBiryani: '/src/assets/images/dish_saffron_biryani_1795713584420.jpg',
   tandooriBroccoli: '/src/assets/images/dish_tandoori_broccoli_1795713584943.jpg',
+  garlicNaan: '/src/assets/images/dish_garlic_naan_1795968999720.jpg',
+  ghevarCardamom: '/src/assets/images/dish_ghevar_cardamom_1795969000432.jpg',
   privateDining: '/src/assets/images/experience_private_dining_1795713586045.jpg',
   tableSetting: '/src/assets/images/gallery_table_setting_1795713585228.jpg',
   courtyardBar: '/src/assets/images/gallery_courtyard_bar_1795713587492.jpg',
 } as const;
 
+export const FOOD_SCROLL_ROW_IMAGES = [
+  {
+    id: 'row-kulcha',
+    src: IMAGES.foodKulcha,
+    alt: 'Wood-fired sourdough burrata kulcha with blistered cherry tomatoes and herb oil on the rooftop terrace',
+  },
+  {
+    id: 'row-chaat',
+    src: IMAGES.foodChaat,
+    alt: 'Crispy lotus stem and roasted beetroot chaat with whipped saffron yogurt and pomegranate in golden hour sunlight',
+  },
+  {
+    id: 'row-kebab',
+    src: IMAGES.foodKebab,
+    alt: 'Charred paneer and wild mushroom skewers with green mint chutney and pickled pink shallots',
+  },
+  {
+    id: 'row-paneer',
+    src: IMAGES.paneerKhurchan,
+    alt: 'Paneer Khurchan served in matte stoneware with blistered heirloom tomatoes and herbs',
+  },
+  {
+    id: 'row-ghevar',
+    src: IMAGES.ghevarCardamom,
+    alt: 'Crisp honeycomb ghevar with whipped cardamom cream and pistachio in warm afternoon light',
+  },
+] as const;
+
 export const SIGNATURE_DISHES: SignatureDish[] = [
+  {
+    id: 'burrata-kulcha',
+    name: 'Burrata & Tomato Kulcha',
+    subtitle: 'Wood-fired sourdough · Curry-leaf oil · Blistered cherry tomatoes',
+    description:
+      'Long-fermented tandoori sourdough blistered crisp over live embers, topped with cool artisanal burrata, charred heirloom tomatoes, emerald curry-leaf oil, and nigella seeds.',
+    provenance: 'Vegetarian · Rooftop Bakery & Tandoor',
+    tastingNote:
+      'Charred, smoky crust meeting cool milky richness and bright roasted tomato sweetness.',
+    pairing: 'Hibiscus & Kokum Rooftop Spritz',
+    priceInr: 760,
+    category: 'Breads',
+    image: IMAGES.foodKulcha,
+    alt: 'Wood-fired sourdough kulcha topped with burrata, roasted cherry tomatoes, and curry-leaf oil',
+  },
+  {
+    id: 'lotus-beet-chaat',
+    name: 'Lotus & Beetroot Chaat',
+    subtitle: 'Crisp nadru · Saffron yogurt · Pomegranate & toasted pistachio',
+    description:
+      'Paper-thin Kashmiri lotus stem layered with hearth-roasted ruby and golden beets, cool whipped saffron curd, tart tamarind reduction, and cracked green pistachios.',
+    provenance: 'Vegetarian · Afternoon & Sunset Plate',
+    tastingNote:
+      'Crisp, sweet, tangy, and herbaceous—built to share outdoors as golden hour settles over the terrace.',
+    pairing: 'Single-Estate Chikmagalur Cardamom Cold Brew',
+    priceInr: 680,
+    category: 'Starters',
+    image: IMAGES.foodChaat,
+    alt: 'Crispy lotus stem and roasted beetroot chaat topped with saffron yogurt and pomegranate on speckled ceramic',
+  },
   {
     id: 'paneer-khurchan',
     name: 'Paneer Khurchan',
@@ -85,12 +145,12 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
       'Freshly pressed A2 cow milk paneer, ribboned and flash-seared on seasoned iron tawa with blistered cherry tomatoes, caramelized shallots, and toasted kasuri methi.',
     provenance: 'Vegetarian · Cast-Iron Tawa',
     tastingNote:
-      'Bright acidity from blistered tomatoes meets nutty browned milk solids and warm, aromatic fenugreek leaf.',
-    pairing: 'Smoked Kokum & Rosemary Tonic or Flaky Whole-Wheat Laccha Paratha',
+      'Bright acidity from blistered tomatoes meets nutty browned milk solids and warm aromatic fenugreek leaf.',
+    pairing: 'Flaky Whole-Wheat Laccha Paratha',
     priceInr: 780,
     category: 'Vegetarian',
     image: IMAGES.paneerKhurchan,
-    alt: 'Paneer Khurchan served in a matte charcoal stoneware bowl with blistered tomatoes and fresh herbs',
+    alt: 'Paneer Khurchan served in charcoal stoneware with blistered tomatoes and fresh herbs',
   },
   {
     id: 'dal-noor',
@@ -100,42 +160,12 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
       'Whole black lentils simmered overnight over dying tandoor embers until velvety, finished table-side with hand-churned makkhan and roasted jeera oil.',
     provenance: 'Vegetarian · 24-Hour Hearth Simmer',
     tastingNote:
-      'Deep, rounded smoke without heaviness—no cream added, relying solely on slow starch release and cultured butter.',
-    pairing: 'Confit Garlic & Nigella Naan or Aged Black Carrot Kanji Fizz',
+      'Deep, rounded smoke without heaviness—no heavy cream added, relying solely on slow starch release and cultured butter.',
+    pairing: 'Confit Garlic & Nigella Naan or Saffron Biryani',
     priceInr: 840,
     category: 'Main Course',
     image: IMAGES.dalNoor,
-    alt: 'Dal Noor slow-cooked black lentils in a hammered copper vessel alongside a flaky paratha',
-  },
-  {
-    id: 'saffron-biryani',
-    name: 'Saffron Biryani',
-    subtitle: 'Aged Dehraduni basmati · Pampore saffron · Baked earthen handi',
-    description:
-      'Two-year aged basmati rice steamed under a hand-crimped whole-wheat crust with Kashmiri saffron infusion, toasted almonds, browned shallots, and roasted garlic burhani.',
-    provenance: 'Vegetarian or Slow-Braised Lamb · Dum Baked',
-    tastingNote:
-      'Delicate floral steam when the pastry seal is broken table-side; distinct, separated grains balanced by cool garlic yogurt.',
-    pairing: 'Served with house Burhani Raita and Darjeeling First Flush',
-    priceInr: 1150,
-    category: 'Main Course',
-    image: IMAGES.saffronBiryani,
-    alt: 'Saffron Biryani in an unsealed terracotta handi with saffron strands, toasted almonds, and copper bowl of raita',
-  },
-  {
-    id: 'tandoori-broccoli',
-    name: 'Tandoori Broccoli',
-    subtitle: 'Charred florets · Aged cheddar & cardamom · Smoked almond puree',
-    description:
-      'Tender winter broccoli florets rested in cultured cream, green cardamom, and Tellicherry pepper, blistered over charcoal and set upon toasted almond emulsion with pickled mustard.',
-    provenance: 'Vegetarian · Clay Tandoor',
-    tastingNote:
-      'Crisp charred edges giving way to a tender stem, lifted by sharp mustard-seed brine and sweet roasted almond.',
-    pairing: 'Saffron & Bitter Orange Aperitif',
-    priceInr: 740,
-    category: 'Starters',
-    image: IMAGES.tandooriBroccoli,
-    alt: 'Tandoori Broccoli charred florets plated over smoked almond puree with pickled mustard seeds on ceramic stoneware',
+    alt: 'Dal Noor slow-cooked black lentils in hammered copper vessel alongside crisp flaky paratha',
   },
 ];
 
@@ -149,35 +179,45 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 ];
 
 export const CATEGORY_PREAMBLES: Record<MenuCategory, string> = {
-  Starters: 'Small plates from the clay tandoor, cast-iron tawa, and coastal pantry.',
-  Vegetarian: 'Harvest-led preparations celebrating heirloom produce, greens, and cultured dairy.',
-  'Main Course': 'Unhurried reductions, slow-braised cuts, and dum-baked grains for the center of the table.',
-  Breads: 'Stone-milled Punjab wheat and maize flatbreads baked to order on clay and iron.',
-  Desserts: 'Measured sweetness built around reduced milk, saffron, single-origin cacao, and orchard fruit.',
-  Beverages: 'House ferments, botanical zero-proof tonics, single-estate teas, and lounge aperitifs.',
+  Starters: 'Bright, shareable plates for sunny afternoons, terrace aperitifs, and open conversations.',
+  Vegetarian: 'Seasonal produce, house-pressed dairy, and greens cooked simply over iron and coal.',
+  'Main Course': 'Slow-simmered lentils, clay-baked biryanis, and hearth cuts for unhurried dinners.',
+  Breads: 'Sourdough kulchas and stone-milled Punjab flatbreads pulled hot from the tandoor.',
+  Desserts: 'Warm pastries, orchard fruits, and cardamom creams crafted for lingering evenings.',
+  Beverages: 'Specialty pour-overs, botanical spritzes, house ferments, and sunset cocktails.',
 };
 
 export const MENU_ITEMS: MenuItem[] = [
   // Starters
   {
-    id: 'starter-tandoori-broccoli',
-    name: 'Tandoori Broccoli',
+    id: 'starter-lotus-chaat',
+    name: 'Lotus & Roasted Beetroot Chaat',
     category: 'Starters',
     description:
-      'Charred florets marinated in cultured cream cheese, green cardamom, and cracked black pepper over smoked almond emulsion.',
-    notes: 'Vegetarian · Clay Tandoor',
+      'Crisp Kashmiri lotus root with charred ruby beets, whipped saffron yogurt, pomegranate seeds, and roasted green pistachios.',
+    notes: 'Vegetarian · Daytime & Evening Favorite',
     isVegetarian: true,
-    priceInr: 740,
+    priceInr: 680,
   },
   {
-    id: 'starter-galouti',
-    name: 'Charred Morel & Lentil Galouti',
+    id: 'starter-kebab-skewers',
+    name: 'Smoked Paneer & Morel Skewers',
     category: 'Starters',
     description:
-      'Wild Himalayan gucchi mushrooms and smoked chana lentil medallions seared in clarified butter, served over crisp saffron ulta-tawa paratha.',
-    notes: 'Vegetarian · Regional Heirloom',
+      'Charred cottage cheese and wild button mushrooms glazed with pomegranate-tamarind reduction, paired with mint emulsion and pickled pink shallots.',
+    notes: 'Vegetarian · Clay Tandoor',
     isVegetarian: true,
-    priceInr: 890,
+    priceInr: 790,
+  },
+  {
+    id: 'starter-tandoori-broccoli',
+    name: 'Tandoori Broccoli & Smoked Almond',
+    category: 'Starters',
+    description:
+      'Charred florets marinated in cultured cream cheese, green cardamom, and black pepper over silky toasted almond puree.',
+    notes: 'Vegetarian · Contains Nuts',
+    isVegetarian: true,
+    priceInr: 740,
   },
   {
     id: 'starter-murgh-malai',
@@ -195,19 +235,9 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Starters',
     description:
       'Pan-seared sea scallops glazed in gentle turmeric and coconut reduction, finished with mustard seed oil and crisp curry leaves.',
-    notes: 'Coastal Inspiration · Gluten Free',
+    notes: 'Coastal Kitchen · Gluten Free',
     isVegetarian: false,
     priceInr: 1240,
-  },
-  {
-    id: 'starter-lotus-stem',
-    name: 'Crisp Nadru & Tamarind Glaze',
-    category: 'Starters',
-    description:
-      'Paper-thin Kashmiri lotus stem crisped and glazed with aged jaggery, roasted cumin, and crushed pomegranate.',
-    notes: 'Vegetarian · Vegan Option',
-    isVegetarian: true,
-    priceInr: 680,
   },
 
   // Vegetarian
@@ -268,8 +298,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Saffron Biryani',
     category: 'Main Course',
     description:
-      'Aged basmati layered with Pampore saffron, crispy shallots, toasted almonds, and whole spices under a golden pastry seal. Choice of seasonal roots or braised lamb.',
-    notes: 'Signature · Served with Burhani Raita',
+      'Aged basmati layered with Pampore saffron, crispy shallots, toasted almonds, and whole spices under a golden pastry seal.',
+    notes: 'Vegetarian or Slow-Braised Lamb · With Burhani Raita',
     isVegetarian: true,
     priceInr: 1150,
   },
@@ -306,6 +336,16 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // Breads
   {
+    id: 'bread-burrata-kulcha',
+    name: 'Burrata & Blistered Tomato Kulcha',
+    category: 'Breads',
+    description:
+      'Wood-fired sourdough flatbread topped with cool creamy burrata, roasted heirloom cherry tomatoes, emerald curry-leaf oil, and nigella.',
+    notes: 'Signature · Shareable Flatbread',
+    isVegetarian: true,
+    priceInr: 760,
+  },
+  {
     id: 'bread-garlic-naan',
     name: 'Confit Garlic & Nigella Naan',
     category: 'Breads',
@@ -326,24 +366,14 @@ export const MENU_ITEMS: MenuItem[] = [
     priceInr: 220,
   },
   {
-    id: 'bread-kulcha',
-    name: 'Truffle & Aged Cheddar Kulcha',
+    id: 'bread-truffle-kulcha',
+    name: 'Caramelized Onion & Aged Cheddar Kulcha',
     category: 'Breads',
     description:
-      'Hand-stuffed tandoori kulcha filled with caramelized onion, aged sharp cheddar, and a delicate whisper of black truffle.',
+      'Hand-stuffed tandoori kulcha filled with sweet jammy onions, sharp aged cheddar, and cracked black pepper.',
     notes: 'Vegetarian · Chef Selection',
     isVegetarian: true,
     priceInr: 340,
-  },
-  {
-    id: 'bread-makki',
-    name: 'Heirloom Cornmeal & Sesame Roti',
-    category: 'Breads',
-    description:
-      'Hand-patted yellow maize flatbread griddled on iron tawa, brushed with warm white butter.',
-    notes: 'Vegetarian · Gluten Free',
-    isVegetarian: true,
-    priceInr: 210,
   },
 
   // Desserts
@@ -352,7 +382,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Warm Honeycomb Ghevar & Cardamom Cream',
     category: 'Desserts',
     description:
-      'Delicate crisped pastry disc steeped in saffron blossom syrup, crowned with whipped malai, toasted pistachio, and silver leaf.',
+      'Delicate crisped pastry disc steeped in saffron blossom syrup, crowned with whipped malai and crushed green pistachio.',
     notes: 'Vegetarian · Contains Nuts',
     isVegetarian: true,
     priceInr: 580,
@@ -373,31 +403,41 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Desserts',
     description:
       '70% Idukki dark chocolate ganache sweetened with palm jaggery, finished with flaky sea salt and roasted fennel ice cream.',
-    notes: 'Vegetarian · Contains Dairy',
+    notes: 'Vegetarian · Café & Dinner Favorite',
     isVegetarian: true,
     priceInr: 640,
   },
 
   // Beverages
   {
+    id: 'bev-hibiscus',
+    name: 'Hibiscus, Blood Orange & Mint Spritz',
+    category: 'Beverages',
+    description:
+      'Chilled hibiscus petals steeped with charred blood orange wheel, fresh terrace mint, and sparkling botanical water.',
+    notes: 'Zero-Proof · Rooftop Café Favorite',
+    isVegetarian: true,
+    priceInr: 410,
+  },
+  {
+    id: 'bev-coldbrew',
+    name: 'Chikmagalur Cardamom Iced Pour-Over',
+    category: 'Beverages',
+    description:
+      'Single-estate medium-roast Arabica brewed fresh over clear ice with crushed green cardamom and raw jaggery mist.',
+    notes: 'Specialty Coffee · Afternoon Menu',
+    isVegetarian: true,
+    priceInr: 380,
+  },
+  {
     id: 'bev-kokum',
     name: 'Smoked Kokum & Rosemary Tonic',
     category: 'Beverages',
     description:
-      'House-fermented coastal kokum shrub balanced with wildflower honey, charred rosemary sprig, and botanical quinine water.',
-    notes: 'Zero-Proof · Signature Refreshment',
+      'House-fermented coastal kokum shrub balanced with wildflower honey, charred rosemary sprig, and botanical tonic.',
+    notes: 'Zero-Proof · Sunset Refreshment',
     isVegetarian: true,
     priceInr: 420,
-  },
-  {
-    id: 'bev-chai',
-    name: 'Darjeeling First Flush & Green Cardamom',
-    category: 'Beverages',
-    description:
-      'Single-estate spring harvest leaves steeped table-side in borosilicate glass with lightly crushed Malabar cardamom pods.',
-    notes: 'Zero-Proof · Artisanal Tea',
-    isVegetarian: true,
-    priceInr: 360,
   },
   {
     id: 'bev-saffron-sour',
@@ -405,231 +445,203 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Beverages',
     description:
       'Small-batch botanical spirit infused with Kashmiri saffron threads, Seville orange peel, and toasted coriander seed.',
-    notes: 'Craft Cocktail · Lounge & Dining',
+    notes: 'Craft Cocktail · Evening Terrace',
     isVegetarian: true,
     priceInr: 820,
-  },
-  {
-    id: 'bev-kanji',
-    name: 'Aged Black Carrot Kanji Fizz',
-    category: 'Beverages',
-    description:
-      'Traditional winter probiotic ferment of heirloom purple carrots and yellow mustard seed, lightly carbonated over clear hand-cut ice.',
-    notes: 'Zero-Proof · House Ferment',
-    isVegetarian: true,
-    priceInr: 390,
   },
 ];
 
 export const DINING_EXPERIENCES: DiningExperience[] = [
   {
-    id: 'private-dining',
+    id: 'rooftop-terrace',
     index: '01',
-    title: 'Private Dining',
-    subtitle: 'The Monolith Salon · Up to 14 Guests',
-    capacity: '8 – 14 guests',
-    setting: 'Enclosed walnut & limewash salon',
+    title: 'Sunset Terrace Tables',
+    subtitle: 'Open-Air Canopy · Two to Six Guests',
+    capacity: '2 – 6 guests',
+    setting: 'Under olive trees & warm rattan pendants',
     description:
-      'Behind tall olive linen drapery lies our dedicated private dining salon. Built around a single monolithic walnut table, it offers discreet service, bespoke tasting menus printed for your table, and curated beverage pairings.',
+      'Our signature open-air rooftop seating framed by terracotta planters, climbing jasmine, and blush plaster walls that catch the late afternoon apricot sky before glowing under rattan lamps.',
     highlights: [
-      'Dedicated sommelier & service lead throughout the evening',
-      'Custom seven-course seasonal menu tailored to dietary preferences',
-      'Private entrance access off the Sector 8 courtyard',
+      'Front-row sunset light with breeze under the timber pergola',
+      'Seamless transition from afternoon coffee & chaat to evening plates',
+      'Relaxed music and acoustic warmth designed for unhurried talk',
+    ],
+    image: IMAGES.heroRooftop,
+    alt: 'Open-air rooftop terrace with olive trees, rattan lanterns, and tables at sunset',
+    suggestedGuests: '2',
+    prefillNote: 'Sunset Terrace table preferred under the pergola',
+  },
+  {
+    id: 'evening-social',
+    index: '02',
+    title: 'Late-Evening Gatherings',
+    subtitle: 'Garden Lounge · Four to Ten Guests',
+    capacity: '4 – 10 guests',
+    setting: 'String lights & lush rooftop botanicals',
+    description:
+      'Made for long Friday nights, catching up over wood-fired kulchas, smoky skewers, and chilled botanical drinks while the city lights shimmer beyond the terrace parapet.',
+    highlights: [
+      'Generous shared table pacing for groups of friends',
+      'Custom mix of small plates, breads, and craft aperitifs',
+      'Warm ambient table lamps and lush greenery surrounds',
+    ],
+    image: IMAGES.rooftopEvening,
+    alt: 'Friends sharing food and cocktails on a greenery-draped rooftop terrace at dusk',
+    suggestedGuests: '6',
+    prefillNote: 'Evening group table on the garden terrace',
+  },
+  {
+    id: 'daytime-cafe',
+    index: '03',
+    title: 'Afternoon Café & Pergola',
+    subtitle: 'Sunlit Corners · One to Four Guests',
+    capacity: '1 – 4 guests',
+    setting: 'Dappled shade by travertine bistro tables',
+    description:
+      'Slow midday hours built around single-estate pour-overs, hibiscus spritzes, cardamom pastries, and bright small plates—quiet enough to read, warm enough to linger into late afternoon.',
+    highlights: [
+      'Specialty iced coffees, loose-leaf teas, and daytime flatbreads',
+      'Dappled pergola sunlight against cool stone and sage greenery',
+      'Walk-ins welcomed alongside reserved midday tables',
+    ],
+    image: IMAGES.rooftopDaylight,
+    alt: 'Sunlit rooftop cafe table with hibiscus iced tonic, pour-over coffee, and climbing pergola greenery',
+    suggestedGuests: '2',
+    prefillNote: 'Daytime Café & Pergola seating inquiry',
+  },
+  {
+    id: 'private-salon',
+    index: '04',
+    title: 'The Garden Salon',
+    subtitle: 'Private Celebrations · Eight to Fourteen Guests',
+    capacity: '8 – 14 guests',
+    setting: 'Enclosed walnut & botanical dining room',
+    description:
+      'Opening directly off the rooftop terrace, our enclosed salon centers around a single long walnut table for intimate milestone dinners, anniversaries, and custom seasonal tasting menus.',
+    highlights: [
+      'Dedicated host and sommelier throughout the evening',
+      'Printed seasonal tasting menus tailored to your guests',
+      'Direct private terrace balcony access for welcome drinks',
     ],
     image: IMAGES.privateDining,
-    alt: 'Private dining salon at NOOR with monolithic walnut table, taper candles, and olive linen drapes',
+    alt: 'Intimate private dining salon with walnut table, linen drapes, and warm candlelight',
     suggestedGuests: '10',
-    prefillNote: 'Inquiry for Private Dining (The Monolith Salon)',
-  },
-  {
-    id: 'family-celebrations',
-    index: '02',
-    title: 'Family Celebrations',
-    subtitle: 'Generous Tables · Multi-Generational Warmth',
-    capacity: '6 – 12 guests',
-    setting: 'Main arched hall or alcove seating',
-    description:
-      'Milestones rooted in shared abundance. Our family-style celebration menus center around whole clay-baked biryanis, slow-simmered dals brought warm to the table in copper vessels, and heirloom desserts.',
-    highlights: [
-      'Family-style sharing platters crafted for unhurried conversation',
-      'Balanced spice profiles accommodating every generation',
-      'Personalized celebratory dessert presentation upon request',
-    ],
-    image: IMAGES.saffronBiryani,
-    alt: 'Festive Saffron Biryani in terracotta handi surrounded by copper side vessels for sharing',
-    suggestedGuests: '8',
-    prefillNote: 'Family Celebration table request — shared feast menu',
-  },
-  {
-    id: 'intimate-dinners',
-    index: '03',
-    title: 'Intimate Dinners',
-    subtitle: 'Quiet Alcoves · Two to Four Guests',
-    capacity: '2 – 4 guests',
-    setting: 'Window arches overlooking Chandigarh canopy',
-    description:
-      'Soft amber light from hammered copper pendants, thoughtful acoustic calm, and paced courses that leave room for quiet conversation. Ideal for unhurried evenings and milestone anniversaries.',
-    highlights: [
-      'Seating beside the arched twilight windows',
-      'Optional five-course tasting progression with zero-proof or spirit pairings',
-      'Unhurried two-and-a-half-hour table pacing',
-    ],
-    image: IMAGES.hero,
-    alt: 'Intimate evening dining tables by arched windows lit with warm copper pendant lights',
-    suggestedGuests: '2',
-    prefillNote: 'Intimate Dinner request — arched window table preferred',
-  },
-  {
-    id: 'special-occasions',
-    index: '04',
-    title: 'Special Occasions',
-    subtitle: 'Courtyard Aperitifs & Curated Gatherings',
-    capacity: '14 – 28 guests',
-    setting: 'Sandstone courtyard & copper bar lounge',
-    description:
-      'From engagement toasts to cultural salons and visiting collector dinners, our modernist sandstone courtyard transforms into an open-air evening sanctuary with passed canapés and botanical aperitifs.',
-    highlights: [
-      'Exclusive evening buyout of the Courtyard Aperitif Lounge',
-      'Live finishing station with charred small plates & botanical cocktails',
-      'Custom floral and minimalist linen styling coordinated in-house',
-    ],
-    image: IMAGES.courtyardBar,
-    alt: 'Chandigarh modernist sandstone courtyard and copper bar counter at golden hour',
-    suggestedGuests: '12+',
-    prefillNote: 'Special Occasion / Courtyard Lounge gathering inquiry',
+    prefillNote: 'Private Celebration inquiry for The Garden Salon',
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-interior-1',
-    title: 'The Arched Dining Hall at Dusk',
-    category: 'Interiors',
+    id: 'gal-rooftop-sunset',
+    title: 'Golden Hour Under the Pergola',
+    category: 'Rooftop',
     caption:
-      'Exposed modernist concrete arches softened by warm limewash plaster, charred teak tables, and hammered copper pendants.',
-    image: IMAGES.hero,
-    alt: 'NOOR dining room interior with arched windows and warm amber pendant lighting',
-    aspectClass: 'md:col-span-2 aspect-[16/10]',
+      'Terracotta planters of olive and rosemary, woven rattan lanterns, and blush limewash walls catching sunset over Chandigarh.',
+    image: IMAGES.heroRooftop,
+    alt: 'NOOR rooftop terrace at golden hour with olive trees, warm rattan lamps, and guests dining',
+    aspectClass: 'md:col-span-2 aspect-[4/3] md:aspect-auto md:h-[380px] lg:h-[460px]',
   },
   {
-    id: 'gal-plating-1',
-    title: 'Finishing Beside Live Embers',
-    category: 'Culinary',
+    id: 'gal-daylight-corner',
+    title: 'Afternoon Coffee & Hibiscus Light',
+    category: 'Rooftop',
     caption:
-      'Every plate leaves the pass seconds after leaving the clay tandoor, dressed with fresh curry leaves and cold-pressed spice oils.',
-    image: IMAGES.storyFire,
-    alt: 'Chef plating a contemporary dish beside glowing clay tandoor embers',
-    aspectClass: 'aspect-[3/4]',
+      'Quiet travertine tables tucked beneath climbing greenery for slow lunches and single-estate cold brews.',
+    image: IMAGES.rooftopDaylight,
+    alt: 'Sunlit rooftop cafe table with botanical drinks and dappled greenery shadows',
+    aspectClass: 'aspect-[3/4] md:aspect-auto md:h-[380px] lg:h-[460px]',
   },
   {
-    id: 'gal-table-1',
-    title: 'Hand-Forged Copper & Raw Cotton',
-    category: 'Table & Craft',
+    id: 'gal-evening-friends',
+    title: 'Dusk Service on the Terrace',
+    category: 'Rooftop',
     caption:
-      'Tableware commissioned from small pottery and metalwork studios: speckled stoneware, unbleached cotton, and patinated copper.',
-    image: IMAGES.tableSetting,
-    alt: 'Minimalist table setting with raw cotton napkin, copper cutlery, and ceramic bud vase',
-    aspectClass: 'aspect-[3/4]',
-  },
-  {
-    id: 'gal-food-1',
-    title: 'Paneer Khurchan',
-    category: 'Culinary',
-    caption:
-      'Seared cottage cheese ribbons, blistered heirloom tomatoes, and crisp fenugreek in matte charcoal stoneware.',
-    image: IMAGES.paneerKhurchan,
-    alt: 'Paneer Khurchan in dark stoneware bowl on limestone table',
+      'Warm table candles, string lights tangled in bougainvillea, and plates built for conversation.',
+    image: IMAGES.rooftopEvening,
+    alt: 'Friends conversing over contemporary Indian plates and cocktails on the rooftop at night',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'gal-interior-2',
-    title: 'The Sandstone Courtyard Bar',
-    category: 'Interiors',
+    id: 'gal-burrata-kulcha',
+    title: 'Burrata & Curry-Leaf Kulcha',
+    category: 'Culinary',
     caption:
-      'Inspired by Chandigarh’s architectural legacy—carved timber screens, sunlit concrete, and a curved hammered copper bar.',
+      'Wood-fired sourdough crust blistered in the clay tandoor and finished with cool burrata and roasted tomatoes.',
+    image: IMAGES.foodKulcha,
+    alt: 'Blistered sourdough burrata kulcha with charred cherry tomatoes on handmade stoneware',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'gal-chaat',
+    title: 'Lotus & Beetroot Chaat',
+    category: 'Culinary',
+    caption:
+      'Crisp lotus stem, saffron yogurt, pomegranate, and crushed pistachios served in afternoon sun.',
+    image: IMAGES.foodChaat,
+    alt: 'Lotus root and roasted beetroot chaat with saffron yogurt and pomegranate',
+    aspectClass: 'aspect-[3/4]',
+  },
+  {
+    id: 'gal-kebab-skewers',
+    title: 'Smoked Paneer & Morel Skewers',
+    category: 'Culinary',
+    caption:
+      'Charred over charcoal and paired with bright mint chutney and pickled pink shallots.',
+    image: IMAGES.foodKebab,
+    alt: 'Charred paneer and mushroom skewers with mint chutney and pink pickled shallots',
+    aspectClass: 'aspect-square',
+  },
+  {
+    id: 'gal-courtyard-bar',
+    title: 'The Copper Aperitif Counter',
+    category: 'Table & Craft',
+    caption:
+      'Carved timber screens, sunlit sandstone, and botanical spritzes shaken to order as the temperature cools.',
     image: IMAGES.courtyardBar,
-    alt: 'Courtyard aperitif lounge with carved timber screens and copper bar',
-    aspectClass: 'aspect-[4/3]',
+    alt: 'Copper bar counter framed by greenery and sandstone walls',
+    aspectClass: 'md:col-span-2 aspect-[4/3] md:aspect-auto md:h-[360px] lg:h-[440px]',
   },
   {
-    id: 'gal-food-2',
-    title: 'Dal Noor & Flaky Paratha',
-    category: 'Culinary',
-    caption:
-      'Twenty-four hours over fading hearth embers, served in hand-hammered copper with laminated whole-wheat bread.',
-    image: IMAGES.dalNoor,
-    alt: 'Dal Noor black lentils in hammered copper bowl with crisp flaky paratha',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
-    id: 'gal-interior-3',
-    title: 'The Monolith Private Salon',
-    category: 'Interiors',
-    caption:
-      'Beeswax tapers, olive linen drapery, and a twelve-seat walnut table designed for long, private evenings.',
-    image: IMAGES.privateDining,
-    alt: 'Private dining room with beeswax tapers on a dark walnut table',
-    aspectClass: 'md:col-span-2 aspect-[16/10]',
-  },
-  {
-    id: 'gal-food-3',
-    title: 'Saffron Biryani in Earthen Handi',
-    category: 'Culinary',
-    caption:
-      'Unsealed table-side to release Kashmiri saffron steam, paired with roasted garlic burhani in hammered copper.',
-    image: IMAGES.saffronBiryani,
-    alt: 'Saffron Biryani served in an earthen handi with copper bowl of burhani raita',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
-    id: 'gal-food-4',
-    title: 'Tandoori Broccoli & Smoked Almond',
+    id: 'gal-tableware',
+    title: 'Stoneware & Raw Linen',
     category: 'Table & Craft',
     caption:
-      'Blistered emerald florets plated cleanly over velvety almond emulsion on hand-thrown speckled ivory stoneware.',
-    image: IMAGES.tandooriBroccoli,
-    alt: 'Tandoori Broccoli plated on handmade stoneware over smoked almond puree',
-    aspectClass: 'md:col-span-2 aspect-[16/10]',
+      'Hand-thrown speckled ceramics, hammered copper, and unbleached cotton sourced from independent makers.',
+    image: IMAGES.tableSetting,
+    alt: 'Minimalist stoneware and copper cutlery table setting',
+    aspectClass: 'aspect-[4/5] md:aspect-auto md:h-[360px] lg:h-[440px]',
+  },
+  {
+    id: 'gal-ghevar',
+    title: 'Honeycomb Ghevar & Pistachio',
+    category: 'Culinary',
+    caption:
+      'Crisp saffron-steeped pastry topped with whipped cardamom cream for the end of the evening.',
+    image: IMAGES.ghevarCardamom,
+    alt: 'Crisp honeycomb ghevar with cardamom cream and pistachio on dark stoneware',
+    aspectClass: 'aspect-[4/3]',
   },
 ];
 
-export const SAMPLE_GUEST_NOTES: GuestNote[] = [
-  {
-    id: 'note-1',
-    quote:
-      'The Dal Noor carries the depth of an overnight hearth without feeling heavy—and breaking the pastry crust on the Saffron Biryani beside the arched windows felt quietly theatrical.',
-    context: 'Evening Tasting · Sample Guestbook Entry',
-    seating: 'Window Alcove · Dinner',
-  },
-  {
-    id: 'note-2',
-    quote:
-      'Rarely does an Indian dining room give silence and spacing this much respect. We lingered three hours over the Monolith table with zero sense of rush.',
-    context: 'Family Milestone · Sample Guestbook Entry',
-    seating: 'The Monolith Salon · Private Dining',
-  },
-  {
-    id: 'note-3',
-    quote:
-      'Every detail—from the hand-forged copper spoons to the charred Tandoori Broccoli over smoked almond—speaks in the same restrained, architectural voice.',
-    context: 'Midday Lunch · Sample Guestbook Entry',
-    seating: 'Main Hall · Lunch Service',
-  },
-];
+/**
+ * RESTAURANT WHATSAPP NUMBER CONFIGURATION
+ * International format WITHOUT the '+' sign, spaces, or punctuation.
+ * India (+91) + 9041947768 => '919041947768'.
+ */
+export const RESTAURANT_WHATSAPP_NUMBER = '919041947768';
 
 export const DEMO_CONTACT = {
   brandName: 'NOOR',
-  tagline: 'A modern expression of Indian cuisine.',
-  addressLine1: 'SCO 14, Madhya Marg, Sector 8-C',
+  tagline: 'Rooftop café by day. Contemporary Indian kitchen after dusk.',
+  addressLine1: 'Rooftop Level, SCO 14, Madhya Marg, Sector 8-C',
   addressLine2: 'Chandigarh 160009, India',
-  addressNote: 'Fictional Demo Location',
-  phone: '+91 172 000 0148',
-  whatsappDisplay: '+91 98000 00148 (Demo Concierge)',
-  email: 'concierge@noor-chandigarh.demo',
+  phone: '+91 90419 47768',
+  whatsappDisplay: '+91 90419 47768',
+  email: 'reservations@noorchandigarh.in',
   instagramHandle: '@noor.chandigarh',
   hours: [
-    { label: 'Lunch Service', value: 'Tue – Sun · 12:30 – 15:30' },
-    { label: 'Dinner Service', value: 'Tue – Sun · 18:30 – 23:30' },
+    { label: 'Afternoon Café & Lunch', value: 'Tue – Sun · 11:30 – 16:30' },
+    { label: 'Sunset & Dinner Service', value: 'Tue – Sun · 18:00 – 23:30' },
     { label: 'Weekly Closure', value: 'Closed Mondays' },
   ],
 };
